@@ -10,6 +10,7 @@
     "contact": {
         "homepage": "https://urchin.gg"
     },
+    "license": "GPL-3.0-only",
     "icon": "assets/${mod_id}/icon.png",
     "environment": "client",
     "entrypoints": {
