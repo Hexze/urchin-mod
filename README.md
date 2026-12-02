@@ -1,6 +1,6 @@
-# Urchin
+# Urchin Mod
 
-Keyless Urchin blacklist integration for OneClient
+Keyless Urchin cheater blacklist integration for OneClient
 
 - Get a chat alert when a tagged player joins your game
 - See tags next to tagged players in the tab list, above their heads and in chat
@@ -10,13 +10,15 @@ Keyless Urchin blacklist integration for OneClient
 
 Adding and removing tags needs your Minecraft account linked in the [Urchin Discord](https://discord.gg/urchin).
 
+<img width="1920" height="1080" alt="urchin-mod" src="https://github.com/user-attachments/assets/3d63c110-8ffd-4801-9333-4ceddaec99f2" />
+
 ## Supported versions
 
 - Minecraft 1.8.9 on Ornithe.
 - Minecraft 26.3 on Fabric.
 
-Urchin needs [OneConfig](https://modrinth.com/mod/oneconfig) and Fabric Language Kotlin. The Fabric build also needs Fabric API.
+Urchin needs [OneConfig](https://modrinth.com/mod/oneconfig) and Fabric Language Kotlin.
 
 ## Support
 
-- Report bugs and ask questions on the [Urchin Discord](https://discord.gg/urchin).
+Report bugs [here](https://github.com/Hexze/urchin-mod/issues) and ask questions in the [Urchin Discord](https://discord.gg/urchin). See [urchin.gg](https://urchin.gg) for more information about the Urchin project and our API.
