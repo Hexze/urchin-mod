@@ -1,5 +1,6 @@
 package gg.urchin.api
 
+import gg.urchin.UrchinConstants
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -17,6 +18,7 @@ import java.util.concurrent.CompletableFuture
 
 private const val HOST = "https://api.urchin.gg"
 private const val API_KEY_HEADER = "X-API-Key"
+private const val USER_AGENT = "urchin-mod/${UrchinConstants.VERSION}"
 private const val UNAUTHORIZED = 401
 private const val NOT_FOUND = 404
 private const val FIRST_ERROR_STATUS = 400
@@ -112,7 +114,7 @@ object UrchinApi {
         http.sendAsync(request.build(), BodyHandlers.ofString())
 
     private fun request(path: String): HttpRequest.Builder =
-        HttpRequest.newBuilder(URI.create(HOST + path)).timeout(TIMEOUT)
+        HttpRequest.newBuilder(URI.create(HOST + path)).timeout(TIMEOUT).header("User-Agent", USER_AGENT)
 
     private inline fun <reified T> HttpRequest.Builder.json(method: String, body: T): HttpRequest.Builder =
         header("Content-Type", "application/json").method(method, BodyPublishers.ofString(apiJson.encodeToString(body)))

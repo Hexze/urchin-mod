@@ -143,6 +143,7 @@ java {
 bloom {
     replacement("@MOD_ID@", modid)
     replacement("@MOD_NAME@", modname)
+    replacement("@MOD_VERSION@", modversion)
 }
 
 tasks {
