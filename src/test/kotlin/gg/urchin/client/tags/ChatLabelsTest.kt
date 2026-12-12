@@ -77,4 +77,12 @@ class ChatLabelsTest {
     fun `leaves names that only start with a tagged name alone`() {
         assertEquals(listOf("Bobby and SniperX"), labeled("Bobby and SniperX").pieces())
     }
+
+    @Test
+    fun `recognizes the who list`() {
+        assertEquals(true, isWhoList(Component.text("§bONLINE: §7Sniper§7, §aBob")))
+        assertEquals(true, isWhoList(Component.text("ONLINE: ", NamedTextColor.AQUA).append(Component.text("Sniper, Bob"))))
+        assertEquals(false, isWhoList(Component.text("Bob§f: ONLINE: Sniper")))
+        assertEquals(false, isWhoList(Component.text("Sniper was killed by Bob.")))
+    }
 }

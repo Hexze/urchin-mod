@@ -91,6 +91,13 @@ object UrchinConfig : KtConfig(
         subcategory = LABELS,
     )
 
+    var whoLabels by switch(
+        name = "/who List",
+        def = false,
+        description = "Show tags next to names in /who. Off by default, since overlays that read /who can mistake the tags for part of a name.",
+        subcategory = LABELS,
+    )
+
     init {
         addAliases(*arrayOf("blacklist", "tags"))
         disableAllUnless(::enabled.name)
