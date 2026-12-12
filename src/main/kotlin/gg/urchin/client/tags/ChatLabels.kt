@@ -23,6 +23,8 @@ import org.polyfrost.oneconfig.api.event.v1.events.ChatEvent
 private const val SENDER_END = ':'
 private const val FORMATTING_PREFIX = '§'
 private const val NEUTRAL_CODES = "7fr"
+private const val WHO_LIST_START = "ONLINE: "
+private val FORMATTING_CODES = Regex("§.")
 private const val COLOR_CODES = "0123456789abcdef"
 private val NEUTRAL_COLORS = setOf(NamedTextColor.WHITE.value(), NamedTextColor.GRAY.value())
 
@@ -71,6 +73,7 @@ object ChatLabels {
 
     private fun labeled(message: Component, names: Regex): Component {
         if (!message.anyTextMatches(names) || Chat.isOwn(message)) return message
+        if (!UrchinConfig.whoLabels && isWhoList(message)) return message
         return labelNames(message, names, skipBadged = StarfishPlugin.listening) { name -> TagText.badges(TaggedPlayers.tagsNamed(name), name) }
     }
 }
@@ -95,6 +98,9 @@ internal fun labelNames(message: Component, names: Regex, skipBadged: Boolean, b
 
     return label(message)
 }
+
+internal fun isWhoList(message: Component): Boolean =
+    segments(message).joinToString("") { it.text }.replace(FORMATTING_CODES, "").startsWith(WHO_LIST_START)
 
 private fun Component.anyTextMatches(names: Regex): Boolean =
     (this as? TextComponent)?.content()?.let(names::containsMatchIn) == true || children().any { it.anyTextMatches(names) }
