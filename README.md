@@ -10,7 +10,7 @@ Keyless Urchin cheater blacklist integration for OneClient
 
 Adding and removing tags needs your Minecraft account linked in the [Urchin Discord](https://discord.gg/urchin).
 
-<img width="1920" height="1080" alt="urchin-mod" src="https://github.com/user-attachments/assets/3d63c110-8ffd-4801-9333-4ceddaec99f2" />
+<img width="1920" height="1057" alt="image" src="https://github.com/user-attachments/assets/12a02192-33c1-419a-afec-9be11dca211c" />
 
 ## Supported versions
 
