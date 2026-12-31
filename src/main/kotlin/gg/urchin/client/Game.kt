@@ -34,9 +34,11 @@ object Game {
     fun playAlertSound() {
         //? if = 1.8.9 {
         /*Minecraft.getInstance().soundManager.play(SimpleSoundInstance.of(Identifier("note.pling"), 1f))
-        *///?} else {
+        *///?} else if < 26.4 {
         Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING, 1f))
-        //?}
+        //?} else {
+        /*Minecraft.getInstance().soundManager.play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_PLING))
+        *///?}
     }
 
     fun teamName(uuid: UUID): Component? {

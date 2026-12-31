@@ -9,8 +9,8 @@ plugins {
     id("dev.kikugie.loom-back-compat")
     id("org.jetbrains.kotlin.jvm") version "2.4.20"
     id("org.jetbrains.kotlin.plugin.serialization") version "2.4.20"
-    id("net.fabricmc.fabric-loom-remap") version "1.17-SNAPSHOT" apply false
-    id("ploceus") version "1.17.4" apply false
+    id("net.fabricmc.fabric-loom-remap") version "1.19-SNAPSHOT" apply false
+    id("ploceus") version "1.19.2" apply false
     id("dev.deftu.gradle.bloom") version "0.2.0"
     id("dev.detekt") version "2.0.0-alpha.6"
     id("net.ltgt.errorprone") version "5.1.1"
@@ -39,6 +39,7 @@ val mcversion: String = sc.current.version
 val versionrange: String = sc.properties["mod.mc_compat"]
 val loaderversion: String = sc.properties["deps.fabric_loader"]
 val oneconfigversion: String = sc.properties["deps.oneconfig"]
+val oneconfigminecraft: String = sc.properties["deps.oneconfig_minecraft"]
 val loader = if (isOrnithe) "ornithe" else "fabric"
 val requiredJava = JavaVersion.VERSION_25
 
@@ -83,8 +84,8 @@ dependencies {
     }
 
     modImplementation("net.fabricmc:fabric-loader:$loaderversion")
-    modImplementation("org.polyfrost.oneconfig:$mcversion-$loader:$oneconfigversion")
-    for (module in arrayOf("commands", "config", "config-impl", "events", "internal", "utils")) {
+    modImplementation("org.polyfrost.oneconfig:$oneconfigminecraft-$loader:$oneconfigversion")
+    for (module in arrayOf("config", "config-impl", "events", "internal", "utils")) {
         implementation("org.polyfrost.oneconfig:$module:$oneconfigversion")
     }
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:${sc.properties["deps.kotlinx_serialization"] as String}")

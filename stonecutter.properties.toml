@@ -3,18 +3,28 @@ mod.name = "Urchin"
 mod.group = "gg.urchin"
 mod.version = "1.0.3"
 
-deps.fabric_loader = "0.19.3"
-deps.oneconfig = "1.5.0"
 deps.kotlinx_serialization = "1.11.0"
 deps.junit = "6.1.3"
 deps.errorprone = "2.51.0"
 
-loomx.loom_version = "1.17-SNAPSHOT"
+loomx.loom_version = "1.19-SNAPSHOT"
 
 ["1.8.9"]
 mod.mc_compat = "1.8.9"
 feather_build = 2
 deps.lwjgl = "3.3.3"
+deps.fabric_loader = "0.19.3"
+deps.oneconfig = "1.5.0"
+deps.oneconfig_minecraft = "1.8.9"
 
 ["26.3"]
 mod.mc_compat = "~26.3"
+deps.fabric_loader = "0.19.3"
+deps.oneconfig = "1.5.0"
+deps.oneconfig_minecraft = "26.3"
+
+["26.4.1"]
+mod.mc_compat = "~26.4.1"
+deps.fabric_loader = "0.20.1"
+deps.oneconfig = "1.13.0"
+deps.oneconfig_minecraft = "26.4"

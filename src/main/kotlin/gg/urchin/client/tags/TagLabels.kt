@@ -64,7 +64,7 @@ object TagLabels {
     private fun insertAfterName(text: Text, playerName: String, label: Text): Text {
         val labeled = Text.empty()
         var inserted = false
-        text.visit(FormattedText.StyledContentConsumer<Unit> { style, content ->
+        val appendWithLabel = FormattedText.StyledContentConsumer<Unit> { style, content ->
             val end = if (inserted) null else nameEnd(content, playerName)
             if (end == null) {
                 labeled.append(Text.literal(content).withStyle(style))
@@ -75,7 +75,12 @@ object TagLabels {
                 inserted = true
             }
             Optional.empty()
-        }, Style.EMPTY)
+        }
+        //? if < 26.4 {
+        text.visit(appendWithLabel, Style.EMPTY)
+        //?} else {
+        /*text.visitUnbounded(appendWithLabel, Style.EMPTY)
+        *///?}
         return if (inserted) labeled else text.copy().append(label)
     }
     //?}

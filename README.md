@@ -15,7 +15,7 @@ Adding and removing tags needs your Minecraft account linked in the [Urchin Disc
 ## Supported versions
 
 - Minecraft 1.8.9 on Ornithe.
-- Minecraft 26.3 on Fabric.
+- Minecraft 26.3 and 26.4.1 on Fabric.
 
 Urchin needs [OneConfig](https://modrinth.com/mod/oneconfig) and Fabric Language Kotlin.
 
