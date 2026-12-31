@@ -21,10 +21,10 @@ object TaggedPlayers {
         byName.clear()
     }
 
-    fun namesFor(audience: Audience): Set<String> = byName.filterValues { audience.includes(it.account) }.keys
+    fun namesFor(audience: Audience): Set<String> = byName.filterValues { audience.includes(it.account) && it.topShownType != null }.keys
 
     fun topTagFor(uuid: UUID, audience: Audience): TagType? =
-        byUuid[uuid]?.takeIf { audience.includes(it.account) }?.topType
+        byUuid[uuid]?.takeIf { audience.includes(it.account) }?.topShownType
 
-    fun tagsNamed(name: String): List<Tag> = byName[name]?.tags.orEmpty()
+    fun tagsNamed(name: String): List<Tag> = byName[name]?.shownTags.orEmpty()
 }

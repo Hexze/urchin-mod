@@ -14,7 +14,7 @@ import net.kyori.adventure.text.format.NamedTextColor
 
 object Alerts {
     fun show(tagged: List<TaggedPlayer>) {
-        val alerted = tagged.filter { UrchinConfig.alertsFor.includes(it.account) }
+        val alerted = tagged.filter { UrchinConfig.alertsFor.includes(it.account) && it.topShownType != null }
         if (alerted.isEmpty()) return
         alerted.forEach { Chat.send(message(it)) }
         if (UrchinConfig.alertSound) Game.playAlertSound()
@@ -23,15 +23,16 @@ object Alerts {
 
 private fun message(tagged: TaggedPlayer): ComponentLike {
     val name = tagged.player.name
+    val tags = tagged.shownTags
     val line = Component.textOfChildren(
         shownName(tagged)
             .hoverEvent(Component.text("Click to copy name", NamedTextColor.DARK_GRAY))
             .suggesting(name),
         Component.space(),
-        *TagText.badges(tagged.tags, name).toTypedArray(),
+        *TagText.badges(tags, name).toTypedArray(),
     )
     if (UrchinConfig.compactAlerts) return line
-    return Framed(line, TagText.stacked(tagged.tags) { TagText.details(it, name) })
+    return Framed(line, TagText.stacked(tags) { TagText.details(it, name) })
 }
 
 private fun shownName(tagged: TaggedPlayer): Component {

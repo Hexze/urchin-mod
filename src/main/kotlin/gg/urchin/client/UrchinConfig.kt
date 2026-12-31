@@ -1,6 +1,7 @@
 package gg.urchin.client
 
 import gg.urchin.UrchinConstants
+import gg.urchin.api.TagType
 import org.polyfrost.oneconfig.api.config.v1.KtConfig
 import org.polyfrost.oneconfig.api.platform.v1.DesktopHelper
 import java.net.URI
@@ -8,6 +9,15 @@ import java.net.URI
 private const val ACCOUNT = "Account"
 private const val ALERTS = "Alerts"
 private const val LABELS = "Labels"
+private const val TAG_TYPES = "Tag Types"
+private val HIDEABLE_TAGS = listOf(
+    TagType.SNIPER,
+    TagType.BLATANT_CHEATER,
+    TagType.CLOSET_CHEATER,
+    TagType.REPLAYS_NEEDED,
+    TagType.CAUTION,
+)
+private val HIDDEN_BY_DEFAULT = setOf(TagType.REPLAYS_NEEDED, TagType.CAUTION)
 private val DISCORD_INVITE = URI("https://discord.gg/urchin")
 
 object UrchinConfig : KtConfig(
@@ -98,6 +108,14 @@ object UrchinConfig : KtConfig(
         subcategory = LABELS,
     )
 
+    var enabledTagTypes by multiSelectDropdown(
+        name = "Enabled Tag Types",
+        options = HIDEABLE_TAGS.map(TagType::display).toTypedArray(),
+        def = HIDEABLE_TAGS.map { it !in HIDDEN_BY_DEFAULT }.toBooleanArray(),
+        description = "Which tags send alerts and show in chat, the tab list, and nametags.",
+        subcategory = TAG_TYPES,
+    )
+
     init {
         addAliases(*arrayOf("blacklist", "tags"))
         disableAllUnless(::enabled.name)
@@ -105,6 +123,8 @@ object UrchinConfig : KtConfig(
 
     val audiences: List<Audience>
         get() = listOf(alertsFor, tabLabelsFor, nametagLabelsFor, chatLabelsFor)
+
+    fun shows(type: TagType): Boolean = type !in HIDEABLE_TAGS || enabledTagTypes[HIDEABLE_TAGS.indexOf(type)]
 
     fun showAccount(card: AccountCard) {
         ::account.property.apply {
