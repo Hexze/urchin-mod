@@ -5,14 +5,14 @@ All notable changes to Urchin are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-31
 
 ### Added
 - Minecraft 26.4.1 support
 - "Enabled Tag Types" chooses which tags alert and show in chat, the tab list, and nametags. Confirmed Cheater tags always show
 
 ### Changed
-- Caution and Replays Needed tags no longer alert or show by default. /urchin <player> still lists every tag
+- Caution and Replays Needed tags no longer alert or show by default. `/urchin <player>` still lists every tag
 
 ## [1.0.3] - 2026-12-12
 
